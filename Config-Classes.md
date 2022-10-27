@@ -16,11 +16,11 @@ classDiagram
     BaseConfig <|-- ConnectedAppOAuthConfig
     FlowConfig <|-- BaseConfig
     TaskConfig <|-- BaseConfig
+    BaseProjectKeychain <|-- EncryptedFileProjectKeychain
     ServiceConfig <|-- BaseConfig
     OAuth2ServiceConfig <|-- MarketingCloudServiceConfig
     ServiceConfig <|-- OAuth2ServiceConfig
     BaseConfig <|-- BaseProjectKeychain
-    BaseProjectKeychain <|-- EncryptedFileProjectKeychain
 
 ```
 
