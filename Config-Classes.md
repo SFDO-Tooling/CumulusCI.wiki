@@ -19,6 +19,8 @@ classDiagram
     ServiceConfig <|-- BaseConfig
     OAuth2ServiceConfig <|-- MarketingCloudServiceConfig
     ServiceConfig <|-- OAuth2ServiceConfig
+    BaseConfig <|-- BaseProjectKeychain
+    BaseProjectKeychain <|-- EncryptedFileProjectKeychain
 
 ```
 
