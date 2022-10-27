@@ -38,7 +38,7 @@ some_config.config.update(some_dict)
 
 This pattern breaks encapsulation and prevents us from using typing effectively on most config classes, and is a long-term challenge we need to fix.
 
--- 
+---
 
 Because of the way we've moved (some) config classes between modules in the past, while attempting to preserve backwards compatibility, the config classes are _very_ sensitive to import order. Adding type annotations in ways that cause config modules to import from other config modules can cause very counterintuitive errors. Using `if TYPE_CHECKING:` as a guard around imports can help resolve this.
 
