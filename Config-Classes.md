@@ -1,6 +1,6 @@
 # Config Classes in CumulusCI Core
 
-The config-class hierarchy looks like this (diagram in progress as we work through classes):
+The config-class hierarchy looks like this:
 
 ```mermaid
 classDiagram
