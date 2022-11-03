@@ -51,3 +51,47 @@ Because of the way we've moved (some) config classes between modules in the past
 
 - Replacing untyped dicts with strictly-typed Pydantic models, and adjusting value access throughout the codebase.
 - Discarding backwards-compatible shims to address import-order dependencies.
+
+# Org Config
+
+```mermaid
+classDiagram
+    BaseConfig <|-- OrgConfig
+    OrgConfig <|-- SfdxOrgConfig
+    SfdxOrgConfig <|-- ScratchOrgConfig
+```
+
+### Token Refresh
+
+The method `refresh_oauth_token()` takes a keychain and a connected app. We're not quite sure why, since the org config should know what to use. These parameters may have the sense of an override, and may be used in the web app context. We need to do some more review to be sure.
+
+`OAuth2Client.refresh_token()` returns raw JSON. Could we be using a Pydantic model to parse this return and provide type safety?
+
+### Lazy-Loaded Properties
+
+The OrgConfig class has many properties that lazy-load and cache from the org, including:
+
+- 
+
+### Package Version Caching
+
+The `OrgConfig` class tracks the packages installed in the org using a lazy-loaded property, `installed_packages`. The type of this property is `DefaultDict[str, List[VersionInfo]]`. The keys are strings, which are either the package namespace or a string formatted as "namespace@1.2.3.4", with the package version.
+
+This data is used to answer the questions:
+
+- Is Package A installed?
+- Is at least version N.M of Package A installed?
+
+`has_minimum_package_version()` is the easiest entry point to this functionality. It takes a package identifier, which can be either a namespace or an `033` `AllPackageId`, and a version (`str`). It is then responsible for interprets the data structure and returning a result.
+
+The data structure is also publicly exposed as `installed_packages`, and preflight checks often use it as
+
+```yaml
+when: "'some_package' not in org_config.installed_packages"
+```
+
+Tasks that install packages are responsible for resetting the cache by calling `reset_installed_packages()`.
+
+## Small Challenges We Can Address
+
+- `refresh_oauth_token()` takes a keychain parameter, but the OrgConfig has a keychain instance variable.
