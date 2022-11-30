@@ -1,0 +1,16 @@
+The various `cumulusci.yml` files cascade over each other to form a final version which is passed for the `cci` CLI to run configuration with.
+
+```mermaid
+
+graph TD;
+   A>final cumulusci.yml]
+   B>universal cumulusci.yml] --> A
+   C>global cumulusci.yml]-- overrides --> B
+   D>project cumulusci.yml]-- overrides --> C
+   E>local project cumulusci.yml]-- overrides --> D
+
+   F[Defines the standard tasks and flows, not editable] --- B
+   G[Configure changes that occur across all CumulusCI projects on your computer] --- C
+   H[Configure changes that can be shared with users across the project] --- D
+   I[Configure changes to the project that are just for you] --- E 
+```
