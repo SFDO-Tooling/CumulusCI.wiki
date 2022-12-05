@@ -1,4 +1,4 @@
-The various `cumulusci.yml` files cascade over each other to form a final version which is passed for the `cci` CLI to run configuration with.
+The various `cumulusci.yml` files cascade over each other to form a final version which consumed by `cci` in order to know how specific pieces of automation should be executed.
 
 ```mermaid
 
