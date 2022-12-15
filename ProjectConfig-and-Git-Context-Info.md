@@ -18,15 +18,15 @@ The sequence of data sources for `repo_info` inside `ProjectConfig` runs like th
 - If data was already loaded from a previous call to the `repo_info` property, no further action is taken.
 - If the env `CUMULUSCI_AUTO_DETECT` is set to a falsy value, no inference takes place, and the dict may be empty of Git information, holding only `ci`: `None`.
 - If `HEROKU_TEST_RUN_ID` is present:
-  - We set `branch` to `HEROKU_TEST_RUN_BRANCH`
-  - We set `commit` to `HEROKU_TEST_RUN_COMMIT_VERSION`
-  - We set `ci` to `heroku`
+  - We set `branch` to `HEROKU_TEST_RUN_BRANCH`.
+  - We set `commit` to `HEROKU_TEST_RUN_COMMIT_VERSION`.
+  - We set `ci` to `heroku`.
   - We set `root` to `/app`.
-- If `CUMULUSCI_REPO_BRANCH` is set, use its value as `branch`
-- If `CUMULUSCI_REPO_COMMIT`, use its value as `commit`
-- If `CUMULUSCI_REPO_ROOT`, use its value as `root`
-- If `CUMULUSCI_REPO_URL` is set, use its value as as `url`, and also parse our `owner` and `name`.
-- If and only if `ci` is truthy, we validate that the keys `branch`, `commit`, `name`, `owner`, `root`, and `url` are present. This code runs only under Heroku CI if initializer overrides were not provided
+- If `CUMULUSCI_REPO_BRANCH` is set, use its value as `branch`.
+- If `CUMULUSCI_REPO_COMMIT`, use its value as `commit`.
+- If `CUMULUSCI_REPO_ROOT`, use its value as `root`.
+- If `CUMULUSCI_REPO_URL` is set, use its value as as `url`, and also parse out `owner` and `name`.
+- If and only if `ci` is truthy, we validate that the keys `branch`, `commit`, `name`, `owner`, `root`, and `url` are present. This code runs only under Heroku CI if initializer overrides were not provided. This code path may never execute.
 
 ## How `ProjectConfig` Gets Actual Git Details
 
