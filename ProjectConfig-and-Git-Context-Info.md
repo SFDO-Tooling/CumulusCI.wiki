@@ -26,3 +26,9 @@ The sequence of data sources for `repo_info` inside `ProjectConfig` runs like th
 - If `CUMULUSCI_REPO_ROOT`, use its value as `root`
 - If `CUMULUSCI_REPO_URL is set, use its value as as `url`, and also parse our `owner` and `name`.
 - If and only if `ci` is truthy, we validate that the keys `branch`, `commit`, `name`, `owner`, `root`, and `url` are present. This code runs only under Heroku CI if initializer overrides were not provided
+
+# Places We Inject Context Info for the `ProjectConfig`
+
+- The `GitHubSource` class (`cumulusci/core/source/github.py`). We provide all of the known keys except `ci`.
+- The `LocalFolderSource` class, which provides only `root`
+- In the MetaDeploy `Publish` class, we create a ProjectConfig for the commit we've downloaded and want to publish. We provide all of the keys except `ci`, but `branch` contains either a tag or a SHA, not an actual branch name.
