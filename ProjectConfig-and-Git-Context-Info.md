@@ -25,7 +25,7 @@ The sequence of data sources for `repo_info` inside `ProjectConfig` runs like th
 - If `CUMULUSCI_REPO_BRANCH` is set, use its value as `branch`
 - If `CUMULUSCI_REPO_COMMIT`, use its value as `commit`
 - If `CUMULUSCI_REPO_ROOT`, use its value as `root`
-- If `CUMULUSCI_REPO_URL is set, use its value as as `url`, and also parse our `owner` and `name`.
+- If `CUMULUSCI_REPO_URL` is set, use its value as as `url`, and also parse our `owner` and `name`.
 - If and only if `ci` is truthy, we validate that the keys `branch`, `commit`, `name`, `owner`, `root`, and `url` are present. This code runs only under Heroku CI if initializer overrides were not provided
 
 ## How `ProjectConfig` Gets Actual Git Details
