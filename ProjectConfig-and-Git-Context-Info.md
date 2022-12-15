@@ -10,6 +10,7 @@ Possible keys in this dict:
 - `url`: Optional[AnyUrl]
 - `name`: Optional[str]
 - `owner` Optional[str]
+- `domain`: Optional[str] - used only for GitHub Enterprise?
 
 The sequence of data sources for `repo_info` inside `ProjectConfig` runs like this:
 
@@ -26,6 +27,20 @@ The sequence of data sources for `repo_info` inside `ProjectConfig` runs like th
 - If `CUMULUSCI_REPO_ROOT`, use its value as `root`
 - If `CUMULUSCI_REPO_URL is set, use its value as as `url`, and also parse our `owner` and `name`.
 - If and only if `ci` is truthy, we validate that the keys `branch`, `commit`, `name`, `owner`, `root`, and `url` are present. This code runs only under Heroku CI if initializer overrides were not provided
+
+## How `ProjectConfig` Gets Actual Git Details
+
+The `ProjectConfig` has properties:
+
+- `repo_root`
+- `server_domain`
+- `repo_name`
+- `repo_url`
+- `repo_owner`
+- `repo_branch`
+- `repo_commit`
+
+Each property checks the `repo_info` property for its related key, and returns it if found. Otherwise, it will touch the local filesystem to attempt inference, based on the idea that the local working directory is in fact a Git repo.
 
 # Places We Inject Context Info for the `ProjectConfig`
 
