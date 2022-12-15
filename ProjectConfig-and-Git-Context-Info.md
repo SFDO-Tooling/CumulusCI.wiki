@@ -44,6 +44,8 @@ Each property checks the `repo_info` property for its related key, and returns i
 
 Some of the inference strategies go to other properties, while others use code paths like `current_branch()` or directly examine the filesystem.
 
+Note that accessing the property may return a _completely different result_ than accessing `repo_info['some_key']`. Property results are not persisted into the `_repo_info` dict.
+
 # Places We Inject Context Info for the `ProjectConfig`
 
 - The `GitHubSource` class (`cumulusci/core/source/github.py`). We provide all of the known keys except `ci`.
